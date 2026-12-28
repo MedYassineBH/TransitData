@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.env
+data/
+*.duckdb
+*.duckdb.wal
+powerbi/fond_carte/
+
+# dbt : fichiers générés
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+
+# ancienne copie de travail et maquettes intermédiaires
+transitdata/
+powerbi/apercu-*.png
+powerbi/maquette-*.png
+powerbi/logo-transitdata.png

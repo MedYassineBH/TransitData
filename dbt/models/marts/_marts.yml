@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: fct_daily_route_offer
+    description: "Nombre de courses programmées par date de service et par ligne."
+    columns:
+      - name: service_date
+        data_tests: [not_null]
+      - name: route_id
+        data_tests: [not_null]
+      - name: trip_count
+        data_tests: [not_null]
+  - name: fct_daily_route_span
+    description: "Courses, premier et dernier départ par date, ligne et famille de service."
+    columns:
+      - name: service_family
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['AMI', 'SCO', 'RSG']
+      - name: first_departure_seconds
+        data_tests: [not_null]
+  - name: fct_route_headways
+    description: "Intervalle médian et maximal entre deux passages, 07:00-19:00, réseau régulier."
+    columns:
+      - name: median_headway_minutes
+        data_tests: [not_null]
+  - name: fct_hourly_departures
+    description: "Courses qui démarrent à chaque heure, par date, ligne et famille."
+  - name: fct_evening_stop_coverage
+    description: "Part des points d'arrêt du réseau régulier desservis après 21:00."
+    columns:
+      - name: service_date
+        data_tests: [unique, not_null]
+  - name: fct_route_daytype_offer
+    description: "Courses médianes par type de jour (semaine, samedi, dimanche) et variation du week-end, par ligne et famille."
+    columns:
+      - name: median_weekday_trips
+        data_tests: [not_null]
+  - name: dim_routes
+    description: "Dimension ligne pour le tableau de bord."
+    columns:
+      - name: route_id
+        data_tests: [unique, not_null]
+      - name: route_color_hex
+        data_tests: [not_null]
+      - name: route_text_color_hex
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['#FFFFFF', '#17202A']
+  - name: dim_dates
+    description: "Dimension date avec libellés français."
+    columns:
+      - name: service_date
+        data_tests: [unique, not_null]
+  - name: dim_stops
+    description: "Dimension point d'arrêt avec coordonnées."
+    columns:
+      - name: stop_id
+        data_tests: [unique, not_null]
+  - name: fct_route_shape_points
+    description: "Points GPS des tracés de chaque ligne, pour la carte."
+  - name: fct_stop_daily_departures
+    description: "Départs par date, point d'arrêt et famille de service."
+    columns:
+      - name: stop_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_stops')
+                field: stop_id
+  - name: fct_stop_route_departures
+    description: "Départs par date, point d'arrêt et ligne, pour colorer la carte par ligne."
+    columns:
+      - name: stop_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_stops')
+                field: stop_id
+      - name: route_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_routes')
+                field: route_id
+  - name: fct_route_evening_coverage
+    description: "Arrêts desservis et desservis après 21 h, par date et ligne régulière."
+    columns:
+      - name: route_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_routes')
+                field: route_id
+  - name: fct_map_points
+    description: "Tracés et arrêts des lignes régulières, en une seule table, pour la carte en relief (visuel Python)."
+    columns:
+      - name: layer
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['trace', 'stop']
+      - name: route_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_routes')
+                field: route_id
+      - name: latitude
+        data_tests:
+          - not_null

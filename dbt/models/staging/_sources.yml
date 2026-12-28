@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: gtfs
+    description: "Tables GTFS extraites de l'instantané Bronze par scripts/extract_tables.py."
+    meta:
+      external_location: "../data/tables/{{ var('source_id') }}/{{ var('snapshot_sha') }}/{name}.parquet"
+    tables:
+      - name: agency
+      - name: routes
+      - name: trips
+      - name: stops
+      - name: stop_times
+      - name: calendar
+      - name: calendar_dates
+      - name: shapes

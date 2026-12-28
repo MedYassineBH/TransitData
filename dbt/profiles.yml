@@ -1,0 +1,8 @@
+transitdata:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Base locale créée au premier lancement, ignorée par Git.
+      path: ../data/transitdata.duckdb
+      threads: 4

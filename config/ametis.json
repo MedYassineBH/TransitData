@@ -1,0 +1,11 @@
+{
+  "source_id": "ametis",
+  "publisher": "Ametis",
+  "dataset_url": "https://www.data.gouv.fr/datasets/ametis",
+  "archive_url": "https://static.data.gouv.fr/resources/ametis/20261102-092623/gtfs-prod.zip",
+  "published_date": "2026-11-02",
+  "license": "Licence Ouverte 2.0",
+  "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+  "expected_sha256": "ce3bde49251e52c2aed992b85ae7ffc935f7d70d8263eaec2957f659bc100444",
+  "local_archive": "../../transitdata-audit-gtfs.zip"
+}

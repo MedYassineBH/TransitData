@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_routes
+    columns:
+      - name: route_id
+        data_tests: [unique, not_null]
+  - name: stg_trips
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]
+      - name: route_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_routes')
+                field: route_id
+      - name: service_id
+        data_tests: [not_null]
+      - name: direction_id
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+  - name: stg_calendar
+    columns:
+      - name: service_id
+        data_tests: [unique, not_null]
+      - name: start_date
+        data_tests: [not_null]
+      - name: end_date
+        data_tests: [not_null]
+  - name: stg_calendar_dates
+    columns:
+      - name: service_date
+        data_tests: [not_null]
+      - name: exception_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2]
+  - name: stg_stop_times
+    columns:
+      - name: trip_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_trips')
+                field: trip_id
+      - name: stop_sequence
+        data_tests: [not_null]
+      - name: arrival_seconds
+        data_tests: [not_null]
+      - name: departure_seconds
+        data_tests: [not_null]
+  - name: stg_stops
+    columns:
+      - name: stop_id
+        data_tests: [unique, not_null]
+      - name: location_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+  - name: stg_shapes
+    columns:
+      - name: shape_id
+        data_tests: [not_null]
+      - name: latitude
+        data_tests: [not_null]

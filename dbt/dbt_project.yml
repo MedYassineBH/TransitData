@@ -1,0 +1,24 @@
+name: transitdata
+version: "0.1.0"
+config-version: 2
+profile: transitdata
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+vars:
+  # Instantané GTFS analysé : identifiant de source et empreinte SHA-256.
+  source_id: ametis
+  snapshot_sha: ce3bde49251e52c2aed992b85ae7ffc935f7d70d8263eaec2957f659bc100444
+
+models:
+  transitdata:
+    staging:
+      +materialized: table
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false
