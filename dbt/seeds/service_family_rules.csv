@@ -1,0 +1,5 @@
+source_id,rule,match_value,service_family
+ametis,service_prefix,AMI,Régulier
+ametis,service_prefix,SCO,Scolaire
+ametis,service_prefix,RSG,À la demande
+ginko,route_type,715,À la demande

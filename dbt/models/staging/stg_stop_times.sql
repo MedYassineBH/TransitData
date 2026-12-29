@@ -6,7 +6,8 @@ select
     cast(stop_sequence as integer) as stop_sequence,
     {{ gtfs_time_to_seconds('arrival_time') }} as arrival_seconds,
     {{ gtfs_time_to_seconds('departure_time') }} as departure_seconds,
-    cast(pickup_type as integer) as pickup_type,
-    cast(drop_off_type as integer) as drop_off_type,
-    cast(timepoint as integer) as timepoint
+    -- Vide = 0 (montée normale), selon la norme GTFS.
+    cast(coalesce(nullif(pickup_type, ''), '0') as integer) as pickup_type,
+    cast(coalesce(nullif(drop_off_type, ''), '0') as integer) as drop_off_type,
+    cast(nullif(timepoint, '') as integer) as timepoint
 from {{ source('gtfs', 'stop_times') }}

@@ -5,7 +5,7 @@
 
 with all_dates as (
     select distinct service_date
-    from {{ ref('int_service_dates') }}
+    from {{ ref('int_trip_dates') }}
 ),
 
 route_families as (

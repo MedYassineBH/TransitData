@@ -17,7 +17,7 @@ select
     route_short_name || ' · ' || route_long_name as route_label,
     route_type,
     '#' || route_color as route_color_hex,
-    '#' || coalesce(nullif(route_text_color, ''), 'FFFFFF') as route_text_color_hex,
+    '#' || route_text_color as route_text_color_hex,
     printf(
         '#%02X%02X%02X',
         round(r + (255 - r) * 0.55)::integer,

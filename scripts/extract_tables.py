@@ -25,6 +25,16 @@ TABLES = (
     "shapes",
 )
 
+# Colonnes facultatives dans la norme GTFS mais lues par les modèles dbt.
+# Un réseau qui ne les publie pas reçoit une colonne vide : le modèle applique
+# alors la valeur par défaut prévue par la norme.
+OPTIONAL_COLUMNS = {
+    "routes": ("agency_id", "route_color", "route_text_color"),
+    "trips": ("trip_headsign", "direction_id", "shape_id"),
+    "stops": ("location_type", "parent_station"),
+    "stop_times": ("pickup_type", "drop_off_type", "timepoint"),
+}
+
 
 def extract_tables(snapshot_directory: Path, output_directory: Path) -> Path:
     manifest = json.loads(
@@ -46,10 +56,17 @@ def extract_tables(snapshot_directory: Path, output_directory: Path) -> Path:
                 parquet_path = staging / f"{table}.parquet"
 
                 # Tout est lu en texte : le typage se fait dans dbt.
+                header = archive.read(file_name).decode("utf-8-sig").splitlines()[0]
+                present = {column.strip().strip('"') for column in header.split(",")}
+                extra = "".join(
+                    f", CAST(NULL AS VARCHAR) AS {column}"
+                    for column in OPTIONAL_COLUMNS.get(table, ())
+                    if column not in present
+                )
                 connection.execute(
                     f"""
                     COPY (
-                        SELECT *
+                        SELECT *{extra}
                         FROM read_csv(?, header = true, all_varchar = true)
                     ) TO '{parquet_path.as_posix()}' (FORMAT parquet)
                     """,

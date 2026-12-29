@@ -1,0 +1,12 @@
+{
+  "source_id": "lemet",
+  "network_name": "Metz",
+  "publisher": "LE MET' (Eurométropole de Metz)",
+  "dataset_url": "https://www.data.gouv.fr/datasets/fichiers-gtfs-eurometropole-de-metz",
+  "archive_url": "https://data.lemet.fr/documents/LEMET-gtfs.zip",
+  "published_date": "2026-12-28",
+  "license": "Licence Ouverte 2.0",
+  "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+  "expected_sha256": "e541a8a715e30e08c933cb832cb45405526fe96cc3a9bd626bc1a5f6494de44f",
+  "local_archive": "../sources/lemet/gtfs-2026-12-28.zip"
+}

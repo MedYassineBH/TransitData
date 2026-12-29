@@ -1,0 +1,12 @@
+{
+  "source_id": "divia",
+  "network_name": "Dijon",
+  "publisher": "DiviaMobilités (Keolis Dijon Mobilités)",
+  "dataset_url": "https://www.data.gouv.fr/datasets/gtfs-diviamobilites",
+  "archive_url": "https://static.data.gouv.fr/resources/gtfs-diviamobilites/e0dbd217-15cd-4e28-9459-211a27511a34/20261221-091920/gtfs-diviamobilites-current.zip",
+  "published_date": "2026-12-21",
+  "license": "Licence Ouverte 2.0",
+  "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+  "expected_sha256": "a7115208fa70aeb10d09879926d75a07909c6dbe19e2cf5f8f540c8142b13437",
+  "local_archive": "../sources/divia/gtfs-2026-12-21.zip"
+}

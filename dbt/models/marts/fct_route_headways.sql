@@ -1,5 +1,5 @@
 -- Indicateur 3 : intervalle entre deux passages (attente), médian et maximal.
--- Périmètre : réseau régulier (AMI), en journée de 07:00 à 19:00.
+-- Périmètre : réseau régulier (famille « Régulier »), en journée de 07:00 à 19:00.
 -- Grain : date x ligne x sens. Mesuré à l'arrêt de référence = l'arrêt le plus desservi
 -- de la ligne dans ce sens ce jour-là (en cas d'égalité, le plus petit stop_id).
 
@@ -9,7 +9,7 @@
 with departures as (
     select *
     from {{ ref('int_stop_departures') }}
-    where service_family = 'AMI'
+    where service_family = 'Régulier'
 ),
 
 stop_counts as (
@@ -29,7 +29,9 @@ reference_stop as (
 ),
 
 window_departures as (
-    select d.service_date, d.route_id, d.direction_id, d.stop_id, d.departure_seconds
+    -- Deux bus au même arrêt à la même minute (renfort) ne réduisent pas l'attente :
+    -- on mesure l'écart entre heures de passage distinctes.
+    select distinct d.service_date, d.route_id, d.direction_id, d.stop_id, d.departure_seconds
     from departures as d
     inner join reference_stop as r using (service_date, route_id, direction_id, stop_id)
     where d.departure_seconds between {{ window_start }} and {{ window_end }}

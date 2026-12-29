@@ -4,6 +4,6 @@ select
     stop_name,
     cast(stop_lat as double) as stop_lat,
     cast(stop_lon as double) as stop_lon,
-    cast(location_type as integer) as location_type,
+    cast(coalesce(nullif(location_type, ''), '0') as integer) as location_type,
     nullif(parent_station, '') as parent_station
 from {{ source('gtfs', 'stops') }}

@@ -1,8 +1,8 @@
--- Dimension date : une ligne par jour couvert par le GTFS, avec des libellés en français
+-- Dimension date : une ligne par jour où au moins une course circule, avec des libellés en français
 -- pour le tableau de bord.
 with dates as (
     select distinct service_date
-    from {{ ref('int_service_dates') }}
+    from {{ ref('int_trip_dates') }}
 )
 
 select

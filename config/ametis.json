@@ -1,5 +1,6 @@
 {
   "source_id": "ametis",
+  "network_name": "Amiens",
   "publisher": "Ametis",
   "dataset_url": "https://www.data.gouv.fr/datasets/ametis",
   "archive_url": "https://static.data.gouv.fr/resources/ametis/20261102-092623/gtfs-prod.zip",

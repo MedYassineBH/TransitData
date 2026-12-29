@@ -338,3 +338,20 @@ avec l'environnement virtuel activé.
 - **5g** : les quais d'un même arrêt sont fusionnés par nom de station (712 arrêts au lieu de quais doublés), pour que les colonnes ne se chevauchent plus.
 
 Résultat : 86 modèles et tests dbt réussis, 13 tables Gold exportées.
+
+## Étape 6 — Intégration continue et trois nouveaux réseaux
+
+**6a.** `.github/workflows/pipeline.yml` rejoue tout le pipeline sur une machine neuve à chaque modification. Premier constat : l'adresse data.gouv de l'archive Ametis du 2 novembre 2026 renvoie 404, car le producteur a remplacé son fichier. Les archives analysées sont donc conservées dans `sources/`, avec leur empreinte.
+
+**6b et 6c.** Trois réseaux sous Licence Ouverte 2.0 ont été ajoutés : Ginko (Besançon), Divia (Dijon) et Le Met' (Metz). Twisto (Caen) a été écarté : jeu de données archivé, licence non précisée.
+
+- `scripts/run_pipeline.py` enchaîne les étapes pour un ou plusieurs fichiers `config/<réseau>.json`, avec une base DuckDB par réseau (variable `TRANSITDATA_DUCKDB` lue par `dbt/profiles.yml`).
+- `dbt/seeds/service_family_rules.csv` : familles de service par réseau (préfixe de `service_id` ou type de ligne). Valeurs : Régulier, Scolaire, À la demande. Les modèles filtrent sur « Régulier » au lieu de « AMI ».
+- `extract_tables.py` ajoute les colonnes facultatives absentes ; les modèles de staging appliquent les valeurs par défaut de la norme (`pickup_type` vide = 0, `location_type` vide = 0).
+- `int_trip_dates` : une ligne par course et par jour. Les copies d'une même course publiées sous deux services actifs le même jour (Ginko) sont écartées ; deux courses identiques d'un même service restent (renfort scolaire T39 à Amiens).
+- `fct_route_headways` mesure l'écart entre heures de passage distinctes : deux bus à la même minute ne réduisent pas l'attente (ligne D403 à Besançon).
+- `dim_dates` ne garde que les jours où au moins une course circule (Divia déclare un service fictif du 1er décembre au 1er mars).
+- Période d'analyse facultative par réseau (`analysis_start`, `analysis_end`) : Ginko n'est complet que du 21 décembre 2026 au 14 février 2027.
+- Le test de non-régression sur les chiffres d'Amiens ne s'exécute que pour Ametis.
+
+Résultat : 89 modèles et tests pour Amiens, 88 pour chacun des trois autres réseaux, tous réussis. Les chiffres d'Amiens sont inchangés.

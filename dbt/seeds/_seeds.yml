@@ -1,0 +1,21 @@
+version: 2
+
+seeds:
+  - name: service_family_rules
+    description: >
+      Règles propres à chaque réseau pour classer une course en famille de service.
+      rule = service_prefix : le début de service_id, avant « : » (Ametis : AMI, SCO, RSG).
+      rule = route_type : le type de ligne GTFS (715 = transport à la demande).
+      Une course sans règle applicable est classée « Régulier ».
+    config:
+      column_types:
+        source_id: varchar
+        rule: varchar
+        match_value: varchar
+        service_family: varchar
+    columns:
+      - name: service_family
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Régulier', 'Scolaire', 'À la demande']

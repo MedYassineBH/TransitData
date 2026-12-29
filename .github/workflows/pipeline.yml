@@ -1,6 +1,6 @@
-# Rejoue tout le pipeline sur une machine neuve à chaque modification :
-# vérification de l'archive GTFS (sources/), Bronze,
-# tables Parquet, dbt build (modèles + tests), export Gold et tests Python.
+# Rejoue tout le pipeline sur une machine neuve à chaque modification, pour
+# chaque réseau de config/ : vérification de l'archive GTFS (sources/), Bronze,
+# tables Parquet, dbt build (modèles + tests) et export Gold. Puis tests Python.
 name: Pipeline
 
 on:
@@ -10,9 +10,14 @@ on:
   workflow_dispatch:
 
 jobs:
-  pipeline:
+  network:
+    name: ${{ matrix.network }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        network: [ametis, divia, ginko, lemet]
 
     steps:
       - uses: actions/checkout@v4
@@ -25,21 +30,17 @@ jobs:
       - name: Installer les dépendances
         run: python -m pip install -r requirements.txt
 
-      - name: Vérifier l'archive (empreinte SHA-256 et fichiers)
-        run: python scripts/inspect_source.py > /dev/null
+      - name: Pipeline complet
+        run: python scripts/run_pipeline.py config/${{ matrix.network }}.json
 
-      - name: Enregistrer la version Bronze
-        run: python scripts/ingest_bronze.py
-
-      - name: Extraire les tables Parquet
-        run: python scripts/extract_tables.py
-
-      - name: Construire et tester les modèles dbt
-        working-directory: dbt
-        run: dbt build
-
-      - name: Exporter la couche Gold
-        run: python scripts/export_gold.py
-
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
       - name: Tests Python
         run: python -m unittest discover -s tests -v

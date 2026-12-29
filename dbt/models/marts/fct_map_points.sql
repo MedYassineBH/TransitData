@@ -2,20 +2,20 @@
 -- Un visuel Python ne reçoit qu'une seule table : on y empile donc
 --   * les points GPS des tracés (layer = 'trace'),
 --   * un point par arrêt et par ligne (quais fusionnés), avec ses départs moyens par jour (layer = 'stop').
--- Seules les lignes régulières sont gardées : famille AMI et plus de 2 courses
+-- Seules les lignes régulières sont gardées : famille « Régulier » et plus de 2 courses
 -- médianes en semaine (les navettes M1, M2, NAVC, T38... n'ont que des courses occasionnelles).
 -- Grain : layer x route_id x feature_id x point_sequence.
 
 with regular_routes as (
     select route_id
     from {{ ref('fct_route_daytype_offer') }}
-    where service_family = 'AMI'
+    where service_family = 'Régulier'
       and median_weekday_trips > 2
 ),
 
 period as (
     select count(distinct service_date) as day_count
-    from {{ ref('int_service_dates') }}
+    from {{ ref('int_trip_dates') }}
 ),
 
 traces as (
@@ -48,7 +48,7 @@ stops as (
     inner join regular_routes using (route_id)
     inner join {{ ref('dim_stops') }} as s using (stop_id)
     cross join period as p
-    where d.service_family = 'AMI'
+    where d.service_family = 'Régulier'
     group by d.route_id, coalesce(s.station_name, s.stop_name)
 )
 

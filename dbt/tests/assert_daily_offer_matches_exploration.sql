@@ -1,3 +1,6 @@
+-- Ne s'applique qu'à l'instantané Ametis du 2 novembre 2026.
+{{ config(enabled=(var('source_id') == 'ametis')) }}
+
 -- Non-régression : dbt doit retrouver les chiffres déjà publiés dans le README,
 -- calculés à l'étape précédente par scripts/explore_calendars.py.
 -- Le test échoue s'il renvoie au moins une ligne.

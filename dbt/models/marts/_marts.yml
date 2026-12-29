@@ -17,7 +17,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['AMI', 'SCO', 'RSG']
+                values: ['Régulier', 'Scolaire', 'À la demande']
       - name: first_departure_seconds
         data_tests: [not_null]
   - name: fct_route_headways
@@ -45,10 +45,7 @@ models:
       - name: route_color_hex
         data_tests: [not_null]
       - name: route_text_color_hex
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['#FFFFFF', '#17202A']
+        data_tests: [not_null]
   - name: dim_dates
     description: "Dimension date avec libellés français."
     columns:

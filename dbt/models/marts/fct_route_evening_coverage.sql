@@ -12,7 +12,7 @@ with route_stop_day as (
         stop_id,
         max(departure_seconds) >= {{ evening_start }} as served_in_evening
     from {{ ref('int_stop_departures') }}
-    where service_family = 'AMI'
+    where service_family = 'Régulier'
     group by all
 )
 
