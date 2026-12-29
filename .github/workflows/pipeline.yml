@@ -1,5 +1,5 @@
 # Rejoue tout le pipeline sur une machine neuve à chaque modification :
-# téléchargement du GTFS officiel, vérification de son empreinte, Bronze,
+# vérification de l'archive GTFS (sources/), Bronze,
 # tables Parquet, dbt build (modèles + tests), export Gold et tests Python.
 name: Pipeline
 
@@ -24,13 +24,6 @@ jobs:
 
       - name: Installer les dépendances
         run: python -m pip install -r requirements.txt
-
-      # config/ametis.json donne l'URL de l'archive, son empreinte attendue et
-      # son emplacement local (../../transitdata-audit-gtfs.zip depuis config/).
-      - name: Télécharger le GTFS Ametis
-        run: |
-          URL=$(python -c "import json; print(json.load(open('config/ametis.json'))['archive_url'])")
-          curl --fail --silent --show-error --location --retry 3 "$URL" -o ../transitdata-audit-gtfs.zip
 
       - name: Vérifier l'archive (empreinte SHA-256 et fichiers)
         run: python scripts/inspect_source.py > /dev/null

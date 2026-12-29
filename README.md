@@ -58,7 +58,7 @@ Power BI      4 pages, mesures DAX, carte en visuel Python
 Quelques choix de conception :
 
 - **Reproductible.** Chaque version du GTFS est rangée sous son empreinte SHA-256, avec un manifeste. Relancer le pipeline sur la même archive donne exactement les mêmes tables.
-- **Testé.** 86 modèles et tests dbt : clés uniques, relations, horaires chronologiques, et tests de non-régression qui comparent les sorties aux chiffres vérifiés à la main. À chaque modification, GitHub Actions rejoue tout le pipeline sur une machine neuve, à partir de l'archive officielle téléchargée et vérifiée.
+- **Testé.** 86 modèles et tests dbt : clés uniques, relations, horaires chronologiques, et tests de non-régression qui comparent les sorties aux chiffres vérifiés à la main. À chaque modification, GitHub Actions rejoue tout le pipeline sur une machine neuve, à partir de l'archive GTFS conservée dans `sources/` et vérifiée par son empreinte.
 - **Fidèle à la règle GTFS.** Les dates de service combinent `calendar` et les exceptions de `calendar_dates`. Un jour férié en semaine ressort donc avec une offre de dimanche.
 - **Honnête sur l'offre.** Le transport à la demande et les services scolaires sont séparés du réseau régulier pour ne pas gonfler les chiffres. Les attentes utilisent la médiane, plus robuste aux vacances que la moyenne.
 - **Sans compte payant.** La carte est un visuel Python (matplotlib et Pillow) posé sur un fond OpenStreetMap incliné, au lieu d'Azure Maps.
@@ -85,7 +85,7 @@ python scripts\fetch_basemap.py
 python -m unittest discover -s tests -v
 ```
 
-L'archive GTFS se télécharge depuis la page du jeu de données (lien plus bas). Son chemin et son empreinte attendue sont dans `config/ametis.json`.
+L'archive GTFS analysée est fournie dans `sources/` : le producteur a depuis remplacé ce fichier en ligne. Son chemin et son empreinte attendue sont dans `config/ametis.json`.
 
 ## Limites et suite
 

@@ -7,5 +7,5 @@
   "license": "Licence Ouverte 2.0",
   "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
   "expected_sha256": "ce3bde49251e52c2aed992b85ae7ffc935f7d70d8263eaec2957f659bc100444",
-  "local_archive": "../../transitdata-audit-gtfs.zip"
+  "local_archive": "../sources/ametis/gtfs-2026-11-02.zip"
 }
